@@ -28,9 +28,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
+  // const { locale: localeParam } = await params;
+  const { locale: localeParam } = await params;
+  const locale = localeParam as Locale;
   const config = localeConfig[locale];
 
   return {
@@ -68,9 +70,12 @@ export default async function LocaleLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: Promise<{ locale: Locale }>;
+  params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
+//  const { locale } = await params;
+  const { locale: localeParam } = await params;
+  const locale = localeParam as Locale;
+
   const config = localeConfig[locale];
 
   return (
