@@ -1,0 +1,37 @@
+{
+  "name": "mindsolut-fichas-generator",
+  "version": "1.0.0",
+  "description": "Generador de fichas educativas PDF para Mindsolut",
+  "main": "generate.js",
+  "type": "commonjs",
+  "scripts": {
+    "fichas:generate": "node scripts/generador-fichas/generate.js",
+    "fichas:generate:pending": "node scripts/generador-fichas/generate.js --batch pending",
+    "fichas:generate:dry": "DRY_RUN=1 node scripts/generador-fichas/generate.js --batch pending",
+    "fichas:single": "node scripts/generador-fichas/generate.js --resource-ids"
+  },
+  "keywords": [
+    "mindsolut",
+    "education",
+    "worksheets",
+    "pdf",
+    "generator"
+  ],
+  "author": "Mindsolut",
+  "license": "MIT",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.38.4",
+    "dotenv": "^16.3.1",
+    "jimp": "^0.22.8",
+    "puppeteer": "^21.3.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "eslint": "^8.50.0",
+    "prettier": "^3.0.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

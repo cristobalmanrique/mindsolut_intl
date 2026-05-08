@@ -43,3 +43,9 @@ next-env.d.ts
 # Directus
 directus/
 .env.local
+
+#Generador de fichas
+outputs/
+node_modules/
+.env
+.DS_Store

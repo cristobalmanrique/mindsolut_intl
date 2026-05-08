@@ -1,12 +1,22 @@
 // lib/i18n/config.ts
 // Configuración central de locales — importar desde aquí en todo el proyecto
+// Última actualización: abril 2026 — agregados CL, EC, PE
 
-export const locales = ["es-es", "es-co", "es-mx", "es-ar", "pt-br"] as const;
+export const locales = [
+  "es-es",
+  "es-co",
+  "es-mx",
+  "es-ar",
+  "es-cl",
+  "es-ec",
+  "es-pe",
+  "pt-br",
+] as const;
+
 export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = "es-es";
 
-// Metadatos por locale para SEO y UI
 export const localeConfig: Record<
   Locale,
   {
@@ -50,6 +60,30 @@ export const localeConfig: Record<
     currency: "ARS",
     flag: "🇦🇷",
   },
+  "es-cl": {
+    label: "Chile",
+    country: "Chile",
+    countryCode: "CL",
+    language: "es",
+    currency: "CLP",
+    flag: "🇨🇱",
+  },
+  "es-ec": {
+    label: "Ecuador",
+    country: "Ecuador",
+    countryCode: "EC",
+    language: "es",
+    currency: "USD",
+    flag: "🇪🇨",
+  },
+  "es-pe": {
+    label: "Perú",
+    country: "Perú",
+    countryCode: "PE",
+    language: "es",
+    currency: "PEN",
+    flag: "🇵🇪",
+  },
   "pt-br": {
     label: "Brasil",
     country: "Brasil",
@@ -60,12 +94,10 @@ export const localeConfig: Record<
   },
 };
 
-// Verifica si un string es un locale válido
 export function isValidLocale(locale: string): locale is Locale {
   return locales.includes(locale as Locale);
 }
 
-// Detecta el locale más apropiado desde el header Accept-Language
 export function detectLocale(acceptLanguage: string | null): Locale {
   if (!acceptLanguage) return defaultLocale;
 
@@ -73,15 +105,17 @@ export function detectLocale(acceptLanguage: string | null): Locale {
     .split(",")
     .map((lang) => lang.split(";")[0].trim().toLowerCase());
 
-  // Mapeo de códigos de idioma a locales de la plataforma
   const languageToLocale: Record<string, Locale> = {
     "es-es": "es-es",
     "es-co": "es-co",
     "es-mx": "es-mx",
     "es-ar": "es-ar",
+    "es-cl": "es-cl",
+    "es-ec": "es-ec",
+    "es-pe": "es-pe",
     "pt-br": "pt-br",
-    es: "es-es", // español genérico → España por defecto
-    pt: "pt-br", // portugués genérico → Brasil
+    es: "es-es",   // español genérico → España
+    pt: "pt-br",   // portugués genérico → Brasil
   };
 
   for (const lang of preferred) {

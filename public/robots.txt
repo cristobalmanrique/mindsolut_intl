@@ -1,0 +1,22 @@
+# robots.txt — Mindsolut
+# https://mindsolut.com/robots.txt
+
+User-agent: *
+Allow: /
+
+# Bloquear rutas de autenticación y cuenta
+Disallow: /*/login
+Disallow: /*/registro
+Disallow: /*/dashboard
+Disallow: /*/perfil
+Disallow: /*/favoritos
+Disallow: /*/calificacion
+Disallow: /*/suscripcion/gestionar
+Disallow: /*/onboarding
+Disallow: /*/auth/
+
+# Bloquear rutas de API
+Disallow: /api/
+
+# Sitemap
+Sitemap: https://mindsolut.com/sitemap.xml
